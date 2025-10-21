@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id             String   @id @default(cuid())
+  containerType  String
+  wasteType      String
+  customerName   String
+  companyName    String?
+  ico            String?
+  phone          String
+  email          String
+  address        String
+  deliveryDate   String
+  deliveryTime   String
+  notes          String?
+  gdprConsent    Boolean
+  status         String   @default("PENDING")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Contact {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String
+  message     String
+  gdprConsent Boolean
+  createdAt   DateTime @default(now())
+
+  @@index([email])
+  @@index([createdAt])
+}
