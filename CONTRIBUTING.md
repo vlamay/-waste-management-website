@@ -1,13 +1,13 @@
-# Contributing to My Projects
+# Contributing to Terraform AWS EKS Security
 
-Thank you for your interest in contributing to my open source projects! This document provides guidelines for contributing to any of my repositories.
+Thank you for your interest in contributing to the Terraform AWS EKS Security module! This document provides guidelines for contributing to this project.
 
 ## 🤝 How to Contribute
 
 ### Reporting Issues
 - Use the GitHub issue tracker
 - Provide detailed reproduction steps
-- Include system information and logs
+- Include Terraform version and AWS region
 - Check for existing issues before creating new ones
 
 ### Suggesting Enhancements
@@ -56,49 +56,49 @@ chore: maintenance tasks
 ## 🛠️ Development Setup
 
 ### Prerequisites
-- Node.js 18+ (for JavaScript/TypeScript projects)
-- Docker & Docker Compose
-- Terraform (for infrastructure projects)
-- kubectl (for Kubernetes projects)
+- Terraform >= 1.5
+- AWS CLI configured
+- kubectl >= 1.28
+- Go >= 1.19 (for tests)
 
 ### Local Development
 ```bash
 # Clone the repository
-git clone https://github.com/vlamay/[repository-name].git
-cd [repository-name]
+git clone https://github.com/vlamay/terraform-aws-eks-security.git
+cd terraform-aws-eks-security
 
 # Install dependencies
-npm install  # or appropriate package manager
+go mod download
 
 # Run tests
-npm test
+make test
 
-# Start development server
-npm run dev
+# Validate Terraform
+make validate
 ```
 
 ## 📝 Documentation
 
 ### README Requirements
-- Clear project description and purpose
-- Installation and setup instructions
-- Usage examples
-- API documentation (if applicable)
+- Clear module description and purpose
+- Installation and usage instructions
+- Examples with different configurations
+- API documentation (variables, outputs)
 - Contributing guidelines
 - License information
 
 ### Code Documentation
 - Inline comments for complex logic
-- JSDoc comments for functions and classes
+- Variable descriptions with examples
+- Output descriptions with usage
 - Architecture diagrams for complex systems
-- API documentation with examples
 
 ## 🔒 Security
 
 ### Security Issues
 For security vulnerabilities, please:
 1. **DO NOT** create public issues
-2. Email me directly at: vladyslav@example.com
+2. Email me directly at: vla.maidaniuk@gmail.com
 3. Include detailed reproduction steps
 4. Allow reasonable time for response before disclosure
 
@@ -106,7 +106,8 @@ For security vulnerabilities, please:
 - Never commit secrets or credentials
 - Use environment variables for sensitive data
 - Implement proper input validation
-- Follow OWASP guidelines for web applications
+- Follow AWS security best practices
+- Use least privilege access principles
 
 ## 📞 Support
 

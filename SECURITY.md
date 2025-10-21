@@ -2,17 +2,16 @@
 
 ## 🔒 Security Commitment
 
-I take security seriously and appreciate your help in keeping my projects and users safe. This document outlines my security policies and procedures.
+I take security seriously and appreciate your help in keeping this project and its users safe. This document outlines my security policies and procedures.
 
 ## 🚨 Reporting Security Vulnerabilities
 
-### How to Report
 **DO NOT** create public GitHub issues for security vulnerabilities.
 
 Instead, please:
 
-1. **Email me directly**: vladyslav@example.com
-2. **Subject line**: `[SECURITY] [Project Name] - Brief Description`
+1. **Email me directly**: vla.maidaniuk@gmail.com
+2. **Subject line**: `[SECURITY] terraform-aws-eks-security - Brief Description`
 3. **Include**:
    - Detailed description of the vulnerability
    - Steps to reproduce
@@ -36,13 +35,13 @@ Instead, please:
 ### For Contributors
 - **Never commit secrets**: Use environment variables
 - **Validate inputs**: Implement proper input validation
-- **Follow OWASP guidelines**: Especially for web applications
+- **Follow AWS security guidelines**: Especially for IAM and networking
 - **Use secure defaults**: Configure security settings properly
 - **Keep dependencies updated**: Regular security updates
 
 ### For Users
-- **Keep software updated**: Always use the latest versions
-- **Use strong credentials**: Implement proper authentication
+- **Keep Terraform updated**: Always use the latest versions
+- **Use strong AWS credentials**: Implement proper IAM policies
 - **Monitor access logs**: Watch for suspicious activity
 - **Backup regularly**: Maintain secure backups
 - **Follow security advisories**: Stay informed about updates
@@ -50,17 +49,17 @@ Instead, please:
 ## 🔍 Security Scanning
 
 ### Automated Security Checks
-My projects include:
+This project includes:
+- **Terraform security scanning**: tfsec, checkov
 - **Dependency scanning**: Automated vulnerability detection
 - **Code analysis**: Static security analysis
-- **Container scanning**: Docker image security checks
-- **Infrastructure scanning**: Terraform security validation
+- **Infrastructure scanning**: AWS security validation
 
 ### Security Tools Used
-- **Trivy**: Container and dependency vulnerability scanning
-- **Snyk**: Dependency and license scanning
+- **tfsec**: Terraform security scanner
+- **checkov**: Infrastructure security analysis
 - **GitHub Security Advisories**: Automated vulnerability alerts
-- **Terraform Security**: Infrastructure security validation
+- **AWS Security Hub**: Cloud security posture management
 
 ## 📋 Security Standards
 
@@ -69,7 +68,7 @@ My projects include:
 - **Access control**: IAM roles with least privilege principle
 - **Encryption**: Data encryption at rest and in transit
 - **Monitoring**: Comprehensive logging and alerting
-- **Compliance**: PCI-DSS, SOC2, GDPR compliance where applicable
+- **Compliance**: PCI-DSS, SOC2, ISO 27001 compliance where applicable
 
 ### Application Security
 - **Authentication**: Multi-factor authentication support
@@ -103,13 +102,13 @@ My projects include:
 ## 📞 Security Contact
 
 ### Primary Contact
-- **Email**: vladyslav@example.com
+- **Email**: vla.maidaniuk@gmail.com
 - **Response time**: Within 24 hours
 - **Availability**: Business hours (CET/CEST)
 
 ### Emergency Contact
 For critical security issues outside business hours:
-- **Telegram**: @vlamay
+- **Telegram**: @vm_devops
 - **Response time**: Within 4 hours
 
 ## 🏆 Security Recognition
@@ -139,6 +138,6 @@ This security policy applies to:
 
 ---
 
-**Thank you for helping keep my projects secure!** 🛡️
+**Thank you for helping keep this project secure!** 🛡️
 
 *Last updated: January 2025*

@@ -7,8 +7,8 @@
 *Building scalable, secure, and resilient cloud infrastructure for fintech and banking*
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/maidaniuk)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vladyslav@example.com)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/vlamay)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vla.maydanov@icloud.com)
+[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/vm_devops)
 
 📍 **Prague, Czech Republic** | 🌍 **Open to Remote Work**
 
@@ -130,8 +130,8 @@ With over **6 years of experience** in DevOps and cloud infrastructure, I specia
 <div align="center">
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/maidaniuk)
-[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail)](mailto:vladyslav@example.com)
-[![Telegram](https://img.shields.io/badge/Telegram-Chat-green?style=for-the-badge&logo=telegram)](https://t.me/vlamay)
+[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail)](mailto:vla.maydanov@icloud.com)
+[![Telegram](https://img.shields.io/badge/Telegram-Chat-green?style=for-the-badge&logo=telegram)](https://t.me/vm_devops)
 
 **💼 Open to new opportunities in DevOps, Cloud Architecture, and Technical Leadership**
 
