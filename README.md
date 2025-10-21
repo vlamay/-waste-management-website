@@ -1,148 +1,321 @@
-# 👋 Vladyslav Maidaniuk
+# 🚀 Waste Management Website - Full-Stack DevOps Project
 
-<div align="center">
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Terraform](https://img.shields.io/badge/Terraform-Infrastructure-623CE4?logo=terraform&logoColor=white)](https://www.terraform.io/)
+[![AWS](https://img.shields.io/badge/AWS-Deployed-FF9900?logo=amazon-aws&logoColor=white)](https://aws.amazon.com/)
 
-**Senior DevOps & Cloud Infrastructure Engineer**
+> Production-ready full-stack application with complete DevOps pipeline, containerization, and infrastructure automation.
 
-*Building scalable, secure, and resilient cloud infrastructure for fintech and banking*
+## ✨ Features
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/maidaniuk)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vla.maydanov@icloud.com)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/vm_devops)
+### **Frontend (Next.js 14)**
+- 🎨 **Modern UI** - Responsive design with Tailwind CSS
+- 📱 **Mobile-first** - Optimized for all devices
+- ⚡ **Performance** - Server-side rendering and optimization
+- 🔒 **Type Safety** - Full TypeScript implementation
+- 🎭 **Animations** - Smooth transitions with Framer Motion
 
-📍 **Prague, Czech Republic** | 🌍 **Open to Remote Work**
+### **Backend (Node.js)**
+- 🚀 **REST API** - Clean architecture with Express
+- 🗄️ **Database** - Prisma ORM with PostgreSQL
+- 📧 **Email Service** - Automated notifications
+- 🔐 **Security** - Input validation and sanitization
+- 📊 **Logging** - Comprehensive request/response logging
 
-</div>
+### **DevOps & Infrastructure**
+- 🐳 **Containerization** - Multi-stage Docker builds
+- ☁️ **Infrastructure as Code** - Terraform automation
+- 🔄 **CI/CD Pipeline** - GitHub Actions automation
+- 🛡️ **Security Scanning** - Automated vulnerability detection
+- 📈 **Monitoring** - Health checks and metrics
+
+## 🏗️ Architecture
+
+```mermaid
+graph TB
+    subgraph "Frontend"
+        NEXT[Next.js 14]
+        TAILWIND[Tailwind CSS]
+        TYPESCRIPT[TypeScript]
+    end
+    
+    subgraph "Backend"
+        NODE[Node.js]
+        EXPRESS[Express]
+        PRISMA[Prisma ORM]
+        POSTGRES[PostgreSQL]
+    end
+    
+    subgraph "DevOps"
+        DOCKER[Docker]
+        TERRAFORM[Terraform]
+        GITHUB[GitHub Actions]
+        SECURITY[Security Scanning]
+    end
+    
+    subgraph "Cloud"
+        AWS[AWS]
+        ECS[ECS/Fargate]
+        RDS[RDS PostgreSQL]
+        S3[S3 Static Assets]
+    end
+    
+    NEXT --> NODE
+    NODE --> PRISMA
+    PRISMA --> POSTGRES
+    DOCKER --> AWS
+    TERRAFORM --> AWS
+    GITHUB --> DOCKER
+```
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+
+- Docker & Docker Compose
+- Terraform >= 1.5
+- AWS CLI configured
+
+### Local Development
+
+```bash
+# Clone the repository
+git clone https://github.com/vlamay/waste-management-website.git
+cd waste-management-website
+
+# Install dependencies
+npm install
+
+# Start with Docker Compose
+docker-compose up -d
+
+# Or run locally
+npm run dev
+```
+
+### Production Deployment
+
+```bash
+# Deploy infrastructure
+cd infrastructure/terraform
+terraform init
+terraform plan
+terraform apply
+
+# Deploy application
+./deploy.sh
+```
+
+## 📋 Project Structure
+
+```
+waste-management-website/
+├── app/                    # Next.js frontend
+│   ├── components/         # React components
+│   ├── api/               # API routes
+│   └── pages/             # Application pages
+├── backend/               # Node.js backend
+│   ├── src/              # Source code
+│   └── prisma/           # Database schema
+├── infrastructure/        # DevOps configuration
+│   ├── docker/           # Docker files
+│   └── terraform/        # Infrastructure as Code
+├── .github/              # CI/CD workflows
+│   └── workflows/        # GitHub Actions
+└── docs/                 # Documentation
+```
+
+## 🛠️ Tech Stack
+
+### **Frontend**
+- **Next.js 14** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Framer Motion** - Animations
+- **Zod** - Schema validation
+
+### **Backend**
+- **Node.js** - Runtime
+- **Express** - Web framework
+- **Prisma** - Database ORM
+- **PostgreSQL** - Database
+- **Nodemailer** - Email service
+
+### **DevOps**
+- **Docker** - Containerization
+- **Terraform** - Infrastructure as Code
+- **GitHub Actions** - CI/CD
+- **AWS** - Cloud platform
+- **tfsec/checkov** - Security scanning
+
+## 🔧 Configuration
+
+### Environment Variables
+
+```bash
+# Database
+DATABASE_URL="postgresql://user:password@localhost:5432/waste_management"
+
+# Email
+SMTP_HOST="smtp.gmail.com"
+SMTP_PORT="587"
+SMTP_USER="your-email@gmail.com"
+SMTP_PASS="your-password"
+
+# AWS
+AWS_REGION="us-east-1"
+AWS_ACCESS_KEY_ID="your-access-key"
+AWS_SECRET_ACCESS_KEY="your-secret-key"
+```
+
+### Docker Configuration
+
+```yaml
+# docker-compose.yml
+version: '3.8'
+services:
+  frontend:
+    build: ./infrastructure/docker/Dockerfile.frontend
+    ports:
+      - "3000:3000"
+  
+  backend:
+    build: ./infrastructure/docker/Dockerfile.backend
+    ports:
+      - "3001:3001"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+  
+  database:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=waste_management
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+```
+
+## 🚀 Deployment
+
+### **Option 1: Docker Compose (Local)**
+```bash
+docker-compose up -d
+```
+
+### **Option 2: AWS ECS (Production)**
+```bash
+# Deploy infrastructure
+cd infrastructure/terraform
+terraform init
+terraform plan
+terraform apply
+
+# Deploy application
+./deploy.sh
+```
+
+### **Option 3: Manual Deployment**
+```bash
+# Build and push images
+docker build -t waste-management-frontend .
+docker build -t waste-management-backend .
+
+# Deploy to AWS
+aws ecs create-service --cluster waste-management --service frontend
+aws ecs create-service --cluster waste-management --service backend
+```
+
+## 📊 Monitoring & Observability
+
+### **Health Checks**
+- **Frontend**: `GET /api/health`
+- **Backend**: `GET /api/health`
+- **Database**: Connection monitoring
+
+### **Metrics**
+- **Response Time** - API performance
+- **Error Rate** - Application stability
+- **Throughput** - Request volume
+- **Resource Usage** - CPU/Memory utilization
+
+### **Logging**
+- **Application Logs** - Structured logging
+- **Access Logs** - Request/response tracking
+- **Error Logs** - Exception handling
+- **Security Logs** - Authentication events
+
+## 🔒 Security
+
+### **Application Security**
+- **Input Validation** - Zod schemas
+- **SQL Injection** - Prisma ORM protection
+- **XSS Prevention** - Content Security Policy
+- **CSRF Protection** - Token validation
+- **Rate Limiting** - Request throttling
+
+### **Infrastructure Security**
+- **Network Isolation** - VPC configuration
+- **Access Control** - IAM roles and policies
+- **Encryption** - TLS/SSL certificates
+- **Secrets Management** - AWS Secrets Manager
+- **Vulnerability Scanning** - Automated security checks
+
+## 📈 Performance
+
+### **Frontend Optimization**
+- **Code Splitting** - Dynamic imports
+- **Image Optimization** - Next.js Image component
+- **Caching** - Static asset caching
+- **Bundle Analysis** - Webpack bundle analyzer
+- **Lighthouse Score** - 90+ performance rating
+
+### **Backend Optimization**
+- **Database Indexing** - Query optimization
+- **Connection Pooling** - Database connections
+- **Caching** - Redis integration
+- **Compression** - Gzip compression
+- **Load Balancing** - Multiple instances
+
+## 💰 Cost Optimization
+
+### **Infrastructure Costs**
+- **Spot Instances** - 70% cost reduction
+- **Auto-scaling** - Dynamic resource allocation
+- **Reserved Instances** - Long-term savings
+- **Storage Optimization** - S3 lifecycle policies
+- **Network Optimization** - CloudFront CDN
+
+### **Estimated Monthly Costs**
+- **Development**: ~$50-100
+- **Staging**: ~$100-200
+- **Production**: ~$200-500
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'Add amazing feature'`
+4. Push to the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+- 📧 **Email**: vla.maidaniuk@gmail.com
+- 🐛 **Issues**: [GitHub Issues](https://github.com/vlamay/waste-management-website/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/vlamay/waste-management-website/discussions)
+
+## 🙏 Acknowledgments
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Prisma Documentation](https://www.prisma.io/docs)
+- [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest)
+- [Docker Documentation](https://docs.docker.com/)
 
 ---
 
-## 💼 **About Me**
-
-With over **6 years of experience** in DevOps and cloud infrastructure, I specialize in designing and implementing enterprise-grade solutions for the **fintech and banking sectors**. My expertise spans from automating complex deployment pipelines to architecting highly available, secure cloud environments that handle millions of transactions daily.
-
-**🎯 Mission**: Transform traditional infrastructure into modern, cloud-native, and fully automated systems that drive business growth while maintaining the highest security and compliance standards.
-
----
-
-## 🧠 **Core Tech Stack**
-
-### **Cloud Platforms & Infrastructure**
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
-
-### **Infrastructure as Code**
-![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white)
-![CloudFormation](https://img.shields.io/badge/CloudFormation-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white)
-
-### **Containerization & Orchestration**
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![Helm](https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white)
-
-### **CI/CD & Automation**
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
-![GitLab CI](https://img.shields.io/badge/GitLab_CI-FCA121?style=for-the-badge&logo=gitlab&logoColor=white)
-
-### **Monitoring & Observability**
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
-![ELK Stack](https://img.shields.io/badge/ELK_Stack-005571?style=for-the-badge&logo=elastic&logoColor=white)
-
-### **Security & Compliance**
-![Vault](https://img.shields.io/badge/Vault-000000?style=for-the-badge&logo=vault&logoColor=white)
-![Falco](https://img.shields.io/badge/Falco-00BCBC?style=for-the-badge&logo=falco&logoColor=white)
-![OPA](https://img.shields.io/badge/OPA-7D4CDB?style=for-the-badge&logo=open-policy-agent&logoColor=white)
-
----
-
-## 🚀 **Selected Projects**
-
-### 🏦 **High-Availability Banking Infrastructure**
-**Technologies**: Kubernetes, Terraform, AWS, Prometheus, Grafana
-- **Challenge**: Migrate legacy banking systems to cloud-native architecture
-- **Solution**: Designed multi-region Kubernetes cluster with automated failover
-- **Results**: 
-  - ✅ **99.99% uptime** for critical banking applications
-  - ✅ **40% faster** deployment cycles
-  - ✅ **60% cost reduction** through resource optimization
-
-### 🔄 **Enterprise CI/CD Pipeline**
-**Technologies**: GitHub Actions, Docker, Terraform, Kubernetes
-- **Challenge**: Automate deployment of 50+ microservices across environments
-- **Solution**: Built comprehensive CI/CD pipeline with security scanning and compliance checks
-- **Results**:
-  - ✅ **50% reduction** in deployment time
-  - ✅ **Zero-downtime** deployments
-  - ✅ **100% compliance** with PCI-DSS standards
-
-### 🔒 **Security-First Infrastructure**
-**Technologies**: Vault, OPA, Falco, AWS IAM, Azure AD
-- **Challenge**: Implement zero-trust security model for financial data
-- **Solution**: Designed comprehensive security framework with automated policy enforcement
-- **Results**:
-  - ✅ **Zero security incidents** in production
-  - ✅ **Automated compliance** reporting
-  - ✅ **50% faster** security audits
-
----
-
-## 📊 **Key Achievements**
-
-<div align="center">
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| **System Uptime** | 99.5% | 99.99% | +0.49% |
-| **Deployment Time** | 4 hours | 2 hours | -50% |
-| **Infrastructure Costs** | $50k/month | $40k/month | -20% |
-| **Security Incidents** | 3/year | 0/year | -100% |
-
-</div>
-
-### 🏆 **Professional Certifications**
-- **AWS Certified Solutions Architect** - Professional
-- **Certified Kubernetes Administrator** (CKA)
-- **HashiCorp Certified: Terraform Associate**
-- **Google Cloud Professional DevOps Engineer**
-
-### 📈 **Impact Metrics**
-- **Infrastructure as Code**: 100% of infrastructure managed through Terraform
-- **Automation**: 95% of operational tasks automated
-- **Compliance**: 100% PCI-DSS compliance across all environments
-- **Team Productivity**: 3x faster feature delivery through improved CI/CD
-
----
-
-## 🛠️ **Open Source Contributions**
-
-### 🌟 **Featured Repositories**
-- **[Terraform AWS EKS Module](https://github.com/vlamay/terraform-aws-eks)** - Production-ready EKS cluster with security best practices
-- **[Kubernetes Security Policies](https://github.com/vlamay/k8s-security-policies)** - OPA policies for Kubernetes security
-- **[DevOps Best Practices](https://github.com/vlamay/devops-best-practices)** - Comprehensive guide for modern DevOps practices
-
----
-
-## 📫 **Let's Connect**
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/maidaniuk)
-[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail)](mailto:vla.maydanov@icloud.com)
-[![Telegram](https://img.shields.io/badge/Telegram-Chat-green?style=for-the-badge&logo=telegram)](https://t.me/vm_devops)
-
-**💼 Open to new opportunities in DevOps, Cloud Architecture, and Technical Leadership**
-
-</div>
-
----
-
-<div align="center">
-
-![Profile Views](https://komarev.com/ghpvc/?username=vlamay&style=for-the-badge&color=blueviolet)
-
-*"Infrastructure is not just about technology—it's about enabling business growth through reliable, scalable, and secure systems."*
-
-</div>
+**⭐ Star this repository if you find it useful!**
