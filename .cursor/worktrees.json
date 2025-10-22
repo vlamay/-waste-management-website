@@ -1,0 +1,21 @@
+{
+  "setup-worktree": [
+    "{",
+    "\"$schema\": \"https://cursor.sh/schemas/v1/worktrees.json\",",
+    "\"setup\": [",
+    "\"# Activate Node.js environment (via fnm or nvm)\",",
+    "\"fnm use || nvm use || true\",",
+    "\"# Install Node.js deps if package.json exists\",",
+    "\"[ -f package.json ] && npm ci || true\",",
+    "\"# Install Python deps if requirements.txt exists\",",
+    "\"[ -f requirements.txt ] && pip install -r requirements.txt || true\",",
+    "\"# Prepare Go modules if go.mod exists\",",
+    "\"[ -f go.mod ] && go mod tidy || true\",",
+    "\"# Copy shared environment variables\",",
+    "\"cp $ROOT_WORKTREE_PATH/.env .env 2>/dev/null || true\",",
+    "\"# Install pre-commit hooks (lint/format/security checks)\",",
+    "\"pre-commit install || true\"",
+    "]",
+    "}"
+  ]
+}
